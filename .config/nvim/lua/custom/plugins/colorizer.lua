@@ -6,6 +6,7 @@ return {
         'html',
         'css',
         'sass',
+        'json',
         'javascript',
         'typescript',
         'javascriptreact',

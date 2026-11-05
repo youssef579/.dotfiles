@@ -639,10 +639,7 @@ require('lazy').setup({
             'clangd',
             '--background-index=false', -- Disables background indexing for the workspace
             '--pch-storage=disk', -- Stores precompiled headers on disk
-            '--malloc-trim', -- Returns freed memory to the OS (Linux only)
-            '-j=1', -- Restricts background worker threads
-            '--limit-results=50',
-            '--clang-tidy=false', -- Disables heavy static analysis for CP
+            '-j=2', -- Restricts background worker threads
           },
           on_attach = function(client)
             client.server_capabilities.documentFormattingProvider = false
@@ -701,7 +698,7 @@ require('lazy').setup({
         settings = {
           Lua = {
             workspace = {
-              maxPreload = 1000,
+              maxPreload = 300,
               preloadFileSize = 100,
             },
           },

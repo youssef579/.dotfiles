@@ -156,7 +156,7 @@ snippet !segment
         return;
 
       if (l == r) {
-        data[node] = mergeData(data[node], val);
+        data[node] = ;
         return;
       }
 
@@ -358,8 +358,7 @@ snippet !trie
         int nxt = ch - 'a';
         if (tree[cur].next[nxt] == -1) {
           tree[cur].next[nxt] = tree.size();
-          Node New;
-          tree.push_back(New);
+          tree.push_back(Node());
         }
         cur = tree[cur].next[nxt];
         tree[cur].pref++;
@@ -418,8 +417,7 @@ snippet !binary_trie
         int bit = (x >> i) & 1;
         if (tree[cur].child[bit] == -1) {
           tree[cur].child[bit] = tree.size();
-          Node New;
-          tree.push_back(New);
+          tree.push_back(Node());
         }
         cur = tree[cur].child[bit];
         tree[cur].pref++;
@@ -532,6 +530,14 @@ snippet !lca
           u = up[u][i];
       }
       return u;
+    }
+
+    int kthAway(int u, int v, int k) {
+      int p = lca(u, v);
+
+      if (dist(u, p) >= k)
+        return kthAnc(u, k);
+      return kthAnc(v, dist(u, v) - k);
     }
 
     int getMx(int u, int v) {

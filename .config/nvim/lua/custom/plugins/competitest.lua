@@ -12,6 +12,21 @@ return {
   config = function()
     local cp = require 'competitest'
     cp.setup {
+      compile_command = {
+        cpp = {
+          exec = 'g++',
+          args = {
+            '-std=c++17',
+            '-O2',
+            '-Wall',
+            '-I',
+            vim.fn.expand '~/pch',
+            '$(FNAME)',
+            '-o',
+            '$(FNOEXT)',
+          },
+        },
+      },
       received_problems_path = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)/$(PROBLEM)/main.$(FEXT)',
       received_contests_directory = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)',
       received_contests_problems_path = '$(PROBLEM)/main.$(FEXT)',

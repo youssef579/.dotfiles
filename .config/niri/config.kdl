@@ -175,3 +175,4 @@ include "dms/cursor.kdl"
 include "dms/layout.kdl"
 
 include "dms-theme-sync.kdl"
+include "dms/windowrules.kdl"

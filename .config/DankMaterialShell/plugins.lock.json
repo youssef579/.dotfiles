@@ -1,6 +1,10 @@
 {
   "lockfileVersion": 1,
   "plugins": {
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "a27b80ad8c3dd42da11af83461674fb362817515"
+    },
     "dankBatteryAlerts": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankBatteryAlerts",
@@ -20,9 +24,10 @@
       "repo": "https://github.com/PandorasFox/dms-discord-widget",
       "commit": "937e33a6c362546fa0a0e8546ff565b3f0945e0b"
     },
-    "dmsThemeSync": {
-      "repo": "https://github.com/arqueon/dms-theme-sync",
-      "commit": "090867723a05271d13c492104cf7c4c28028924b"
+    "quickCapture": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "quickCapture",
+      "commit": "7e465375844609cd9294758b7de047c178d2305a"
     }
   }
 }
