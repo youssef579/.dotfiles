@@ -35,13 +35,25 @@ snippet !sieve
     }
   }
 snippet !mod_arithmetics
-  ll MOD = ;
+  ll MOD = $1;
 
-  ll add(ll a, ll b) { return (a % MOD + b % MOD) % MOD; }
+  ll add(ll a, ll b) {
+    int ans = a + b;
+    if (ans >= MOD)
+      ans -= MOD;
 
-  ll sub(ll a, ll b) { return (a % MOD - b % MOD + MOD) % MOD; }
+    return ans;
+  }
 
-  ll mult(ll a, ll b) { return ((a % MOD) * (b % MOD)) % MOD; }
+  ll sub(ll a, ll b) {
+    int ans = a - b + MOD;
+    if (ans >= MOD)
+      ans -= MOD;
+
+    return ans;
+  }
+
+  ll mult(ll a, ll b) { return (a * b) % MOD; }
 
   ll fp(ll base, ll power) {
     if (power == 0)
@@ -124,21 +136,49 @@ snippet !ordered_set
   template <class T>
   using ordered_multiset = tree<T, null_type, std::less_equal<T>, rb_tree_tag,
                                 tree_order_statistics_node_update>;
+snippet !fenwick
+  struct Fenwick {
+    vector<int> bit;
+
+    Fenwick(const vector<int> &a) {
+      int n = a.size();
+
+      bit.assign(n + 5, 0);
+      for (int i = 0; i < n; i++)
+        update(i, a[i]);
+    }
+
+    int sum(int r) {
+      int ret{};
+      for (r++; r; r -= r & -r)
+        ret += bit[r];
+
+      return ret;
+    }
+
+    int sum(int l, int r) { return sum(r) - sum(l - 1); }
+
+    void update(int i, int diff) {
+      for (i++; i < (int)bit.size(); i += i & -i)
+        bit[i] += diff;
+    }
+  };
 snippet !segment
-  struct Node {
+  struct SegN {
+    $1
   };
 
   struct Seg {
     int size;
-    vector<Node> data;
+    vector<SegN> data;
 
-    Node mergeData(Node l, Node r) {
-      Node ans;
+    SegN mergeData(SegN l, SegN r) {
+      SegN ans;
 
       return ans;
     }
 
-    void build(int l, int r, int node, const vector<Node> &arr) {
+    void build(int l, int r, int node, const vector<SegN> &arr) {
       if (l == r) {
         if (l < arr.size())
           data[node] = arr[l];
@@ -151,12 +191,12 @@ snippet !segment
       data[node] = mergeData(data[node * 2 + 1], data[node * 2 + 2]);
     }
 
-    void update(int l, int r, int node, int i, Node val) {
+    void update(int l, int r, int node, int i, SegN val) {
       if (i < l || i > r)
         return;
 
       if (l == r) {
-        data[node] = ;
+        data[node] = $2;
         return;
       }
 
@@ -165,63 +205,64 @@ snippet !segment
       data[node] = mergeData(data[node * 2 + 1], data[node * 2 + 2]);
     }
 
-    Node query(int l, int r, int node, int lq, int rq) {
+    SegN query(int l, int r, int node, int lq, int rq) {
       if (l > rq || r < lq)
-        return Node();
+        return SegN();
 
       if (l >= lq && r <= rq)
         return data[node];
 
-      Node left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
-      Node right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
+      SegN left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
+      SegN right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
 
       return mergeData(left, right);
     }
 
-    Seg(const vector<Node> &arr) {
+    Seg(const vector<SegN> &arr) {
       for (size = 1; size < arr.size(); size <<= 1)
         ;
-      data.assign(size * 2, Node());
+      data.assign(size * 2, SegN());
 
       build(0, size - 1, 0, arr);
     }
 
-    void update(int i, Node val) { update(0, size - 1, 0, i, val); }
+    void update(int i, SegN val) { update(0, size - 1, 0, i, val); }
 
-    Node query(int l, int r) {
-      return r >= l ? query(0, size - 1, 0, l, r) : Node();
+    SegN query(int l, int r) {
+      return r >= l ? query(0, size - 1, 0, l, r) : SegN();
     }
   };
 snippet !segment_lazy
-  struct Node {
-    ll sum{};
+  struct SegN {
+    $1
     ll lazy{};
     bool hasLazy = false;
   };
 
   struct LazySeg {
     int size;
-    vector<Node> data;
+    vector<SegN> data;
 
-    Node mergeData(Node &l, Node &r) {
-      Node ans;
-      ans.sum = l.sum + r.sum;
+    SegN mergeData(SegN &l, SegN &r) {
+      SegN ans;
+      $2
 
       return ans;
     }
 
-    void applyLazy(Node &tar, ll l, ll r) {
-      tar.sum += tar.lazy * (r - l + 1);
+    void applyLazy(SegN &tar, ll l, ll r) {
+      $3
       tar.hasLazy = false;
       tar.lazy = 0;
     }
 
-    void mergeLazy(Node &tar, Node &par) {
+    void mergeLazy(SegN &tar, SegN &par) {
+      $4
       tar.lazy += par.lazy;
       tar.hasLazy = true;
     }
 
-    void build(int l, int r, int node, const vector<Node> &arr) {
+    void build(int l, int r, int node, const vector<SegN> &arr) {
       if (l == r) {
         if (l < arr.size())
           data[node] = arr[l];
@@ -234,7 +275,7 @@ snippet !segment_lazy
       data[node] = mergeData(data[node * 2 + 1], data[node * 2 + 2]);
     }
 
-    void update(int l, int r, int node, int lq, int rq, Node val) {
+    void update(int l, int r, int node, int lq, int rq, SegN val) {
       propagate(l, r, node);
       if (l > rq || r < lq)
         return;
@@ -262,51 +303,51 @@ snippet !segment_lazy
       applyLazy(data[node], l, r);
     }
 
-    Node query(int l, int r, int node, int lq, int rq) {
+    SegN query(int l, int r, int node, int lq, int rq) {
       propagate(l, r, node);
       if (l > rq || r < lq)
-        return Node();
+        return SegN();
 
       if (l >= lq && r <= rq) {
         return data[node];
       }
 
-      Node left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
-      Node right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
+      SegN left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
+      SegN right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
 
       return mergeData(left, right);
     }
 
-    LazySeg(const vector<Node> &arr) {
+    LazySeg(const vector<SegN> &arr) {
       for (size = 1; size < arr.size(); size <<= 1) ;
-      data.assign(size * 2, Node());
+      data.assign(size * 2, SegN());
 
       build(0, size - 1, 0, arr);
     }
 
-    void update(int l, int r, Node val) { update(0, size - 1, 0, l, r, val); }
+    void update(int l, int r, SegN val) { update(0, size - 1, 0, l, r, val); }
 
-    Node query(int l, int r) { return query(0, size - 1, 0, l, r); }
+    SegN query(int l, int r) { return query(0, size - 1, 0, l, r); }
   };
 snippet !sparse_table
-  struct Node {
-      int x = 0;
+  struct SpN {
+      $1
   };
 
   struct Sparse {
       int lg;
-      vector<vector<Node>> T;
+      vector<vector<SpN>> T;
 
-      Node merge(Node& a, Node& b) {
-          Node ret;
+      SpN merge(SpN& a, SpN& b) {
+          SpN ret;
           ret.x = max(a.x, b.x);
           return ret;
       }
 
-      Sparse(vector<Node>& vec) {
+      Sparse(vector<SpN>& vec) {
           int n = vec.size();
           lg = __lg(n);
-          T.assign(n, vector<Node>(lg + 1));
+          T.assign(n, vector<SpN>(lg + 1));
 
           for (int i = 0; i < n; i++) T[i][0] = vec[i];
 
@@ -316,17 +357,17 @@ snippet !sparse_table
           }
       }
 
-      Node query(int l, int r) {
+      SpN query(int l, int r) {
           int size = r - l + 1;
 
           int pw = __lg(size);
           return merge(T[l][pw], T[r - (1 << pw) + 1][pw]);
       }
 
-      Node query2(int l, int r) {
+      SpN query2(int l, int r) {
           int size = r - l + 1;
 
-          Node ret;
+          SpN ret;
           for (int i = lg; i >= 0; i--) {
               if ((size >> i) & 1) ret = merge(ret, T[l][i]), l += (1 << i);
           }
@@ -626,4 +667,25 @@ snippet !egcd
     x = newY;
     y = newX - x * (a / b);
     return ans;
+  }
+snippet !mod99
+  998244353
+snippet !mod1e9+7
+  1e9 + 7
+snippet !random
+  mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
+
+  int rnd(int l, int r) {
+    return uniform_int_distribution<int>(l, r)(rng);
+  }
+snippet !flat_dp
+  int dims[] = {11, 6, 4, 3, 3, 2, 2, 2, 2, 2};
+
+  int flat(const array<int, 10> &idx) {
+    int id{};
+
+    for (int i = 0; i < 10; i++)
+      id = id * dims[i] + idx[i];
+
+    return id;
   }

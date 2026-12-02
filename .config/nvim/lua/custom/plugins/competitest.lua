@@ -8,6 +8,7 @@ return {
     { '<leader>ce', '<cmd>CompetiTest edit_testcase<CR>', desc = '[C]ompetiTest [E]dit Testcase' },
     { '<leader>cr', '<cmd>CompetiTest run<CR>', desc = '[C]ompetiTest [R]un' },
     { '<leader>cd', '<cmd>CompetiTest delete_testcase<CR>', desc = '[C]ompetiTest [D]elete Testcase' },
+    { '<leader>cs', '<cmd>CompetiTest receive stop<CR>', desc = '[C]ompetiTest [S]top' },
   },
   config = function()
     local cp = require 'competitest'
@@ -35,9 +36,9 @@ return {
       received_problems_prompt_path = false,
       evaluate_template_modifiers = true,
       testcases_use_single_file = true,
-      -- save_all_files = true,
+      save_current_file = false,
       save_all_files = false,
-      maximum_timeout = 2000,
+      maximum_time = 2000,
       template_file = '~/.config/nvim/templates/template.$(FEXT)',
       runner_ui = {
         interface = 'split',
@@ -48,7 +49,7 @@ return {
         },
       },
       split_ui = {
-        total_width = 0.5,
+        total_width = 0.45,
       },
     }
 

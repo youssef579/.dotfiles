@@ -3,31 +3,31 @@
   "plugins": {
     "calculator": {
       "repo": "https://github.com/rochacbruno/DankCalculator",
-      "commit": "a27b80ad8c3dd42da11af83461674fb362817515"
+      "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
     },
     "dankBatteryAlerts": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankBatteryAlerts",
-      "commit": "e774a9756f2a50499c37a5513f28bee4ebe81d73"
+      "commit": "f1a7714d97cca1da09d08ab488499a8d8a23794c"
     },
     "dankLauncherKeys": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankLauncherKeys",
-      "commit": "e774a9756f2a50499c37a5513f28bee4ebe81d73"
-    },
-    "dankPomodoroTimer": {
-      "repo": "https://github.com/AvengeMedia/dms-plugins",
-      "path": "DankPomodoroTimer",
-      "commit": "e774a9756f2a50499c37a5513f28bee4ebe81d73"
+      "commit": "f1a7714d97cca1da09d08ab488499a8d8a23794c"
     },
     "discordVoice": {
       "repo": "https://github.com/PandorasFox/dms-discord-widget",
-      "commit": "937e33a6c362546fa0a0e8546ff565b3f0945e0b"
+      "commit": "2fe282e3d7a8c37c7581391f90eea8906e426ec8"
+    },
+    "hydrate": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "hydrate",
+      "commit": "3575e11e9ba494548b901c11b999a1f3f5718996"
     },
     "quickCapture": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "quickCapture",
-      "commit": "7e465375844609cd9294758b7de047c178d2305a"
+      "commit": "3575e11e9ba494548b901c11b999a1f3f5718996"
     }
   }
 }

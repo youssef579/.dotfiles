@@ -11,8 +11,9 @@
     "qalcCommand": "qalc -i -t -set \"decimal comma off\" -c 0"
   },
   "emojiLauncher": {
-    "enabled": false,
-    "recentEmojis": "🔥,👉"
+    "enabled": true,
+    "recentEmojis": "🔥,👉",
+    "pasteOnSelect": true
   },
   "grimblast": {
     "enabled": true
@@ -102,5 +103,11 @@
     "folderColorBaseThemeLight": "",
     "folderColorBaseTheme": "",
     "qtSyncMode": "auto"
+  },
+  "dankNotepadModule": {
+    "enabled": true
+  },
+  "quickCapture": {
+    "enabled": true
   }
 }

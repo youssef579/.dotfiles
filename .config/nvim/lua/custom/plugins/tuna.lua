@@ -1,0 +1,58 @@
+return {
+  -- {
+  --   'FrancescoDerme/tuna.nvim',
+  --   config = function()
+  --     require('tuna').setup {
+  --       compile_command = {
+  --         cpp = {
+  --           exec = 'g++',
+  --           args = {
+  --             '-std=c++17',
+  --             '-O2',
+  --             '-Wall',
+  --             '-I',
+  --             vim.fn.expand '~/pch',
+  --             '$(FNAME)',
+  --             '-o',
+  --             '$(FNOEXT)',
+  --           },
+  --         },
+  --       },
+  --       maximum_time = 2000,
+  --       scaffold = { templates = { solution = { '~/.config/nvim/templates/template.$(FEXT)' } } },
+  --       downloaded_problems_path = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)/$(PROBLEM)/main.$(FEXT)',
+  --       downloaded_contests_directory = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)',
+  --       downloaded_contests_problems_path = '$(PROBLEM)/main.$(FEXT)',
+  --       downloaded_contests_prompt_directory = false,
+  --       downloaded_contests_prompt_extension = false,
+  --       testcases_storage = 'single_file',
+  --       -- submit = {
+  --       --   command = 'cf submit "$(URL)" "$(LANG)" "$(FABSPATH)"',
+  --       --   url = 'URL:%s*(%S+)',
+  --       --   languages = { cpp = 'C++' },
+  --       -- },
+  --       runner_ui = {
+  --         interface = 'split',
+  --         show_nu = false,
+  --         viewer = {
+  --           width = 0.8,
+  --           height = 0.8,
+  --         },
+  --       },
+  --       split_ui = {
+  --         width = 0.5,
+  --       },
+  --
+  --       cd_downloaded_problems = false,
+  --       cd_downloaded_contests = false,
+  --       keymaps = { preset = '<leader>t' },
+  --     }
+  --
+  --     require('which-key').add {
+  --       { '<leader>t', group = 'tuna' },
+  --       { '<leader>td', group = 'download' },
+  --       { '<leader>tg', group = 'go to' },
+  --     }
+  --   end,
+  -- },
+}

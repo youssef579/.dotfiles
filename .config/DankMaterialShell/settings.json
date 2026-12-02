@@ -130,6 +130,12 @@
       "small": true,
       "col": 0,
       "row": 5
+    },
+    {
+      "id": "plugin_quickCapture",
+      "enabled": true,
+      "w": 4,
+      "h": 1
     }
   ],
   "clockDateFormat": "ddd MMM d",
@@ -161,7 +167,7 @@
     }
   },
   "fontScale": 1.05,
-  "notepadFontSize": 31,
+  "notepadFontSize": 28,
   "notepadTransparencyOverride": 0.8,
   "notepadLastCustomTransparency": 0.8,
   "acSuspendTimeout": 300,
@@ -642,7 +648,11 @@
   "cardSurfaceColor": "sc",
   "appLauncherGridColumns": 4,
   "notepadSlideoutSide": "right",
-  "notepadDefaultMode": "slideout",
+  "notepadDefaultMode": "popout",
   "notepadUseCompositorGap": false,
-  "batteryChargeLimit": 80
+  "batteryChargeLimit": 80,
+  "notepadEdgeGap": 0,
+  "clipboardUseOverlayLayer": false,
+  "clipboardClickToPaste": true,
+  "batteryScaleToChargeLimit": false
 }
