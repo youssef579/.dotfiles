@@ -109,5 +109,8 @@
   },
   "quickCapture": {
     "enabled": true
+  },
+  "hydrate": {
+    "enabled": true
   }
 }

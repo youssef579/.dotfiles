@@ -5,7 +5,7 @@ if status is-interactive
     set -gx EDITOR nvim
     set -gx XCURSOR_THEME "/usr/share/icons/Obsidian"
     set -gx XCURSOR_SIZE 25
-    set -gx BAT_THEME everforest-soft
+    set -gx BAT_THEME everforest-dark
     fish_vi_key_bindings
     set fish_greeting
 end

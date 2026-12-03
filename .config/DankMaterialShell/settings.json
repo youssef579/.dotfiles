@@ -125,17 +125,19 @@
     {
       "id": "edit",
       "enabled": true,
-      "w": 8,
+      "w": 4,
       "h": 1,
-      "small": true,
-      "col": 0,
+      "small": false,
+      "col": 4,
       "row": 5
     },
     {
       "id": "plugin_quickCapture",
       "enabled": true,
       "w": 4,
-      "h": 1
+      "h": 1,
+      "col": 0,
+      "row": 5
     }
   ],
   "clockDateFormat": "ddd MMM d",
@@ -223,16 +225,16 @@
           "enabled": true
         },
         {
+          "id": "music",
+          "enabled": true,
+          "mediaSize": 0
+        },
+        {
           "id": "memUsage",
           "enabled": true,
           "minimumWidth": true,
           "showInGb": false,
           "showSwap": false
-        },
-        {
-          "id": "music",
-          "enabled": true,
-          "mediaSize": 0
         },
         {
           "id": "keyboard_layout_name",
@@ -453,7 +455,7 @@
       "id": "dw_1768585328813_9tpgueggp",
       "widgetType": "systemMonitor",
       "name": "System Monitor",
-      "enabled": true,
+      "enabled": false,
       "config": {
         "showHeader": true,
         "transparency": 1,
@@ -482,6 +484,26 @@
         "clickThrough": false,
         "syncPositionAcrossScreens": true,
         "showOnOverviewOnly": true
+      }
+    },
+    {
+      "id": "dw_1796294900927_nmfg6jht3",
+      "widgetType": "desktopClock",
+      "name": "Clock",
+      "enabled": false,
+      "config": {
+        "style": "analog",
+        "transparency": 1,
+        "colorMode": "secondary",
+        "customColor": "#ffffff",
+        "showDate": true,
+        "showAnalogNumbers": true,
+        "showAnalogSeconds": true,
+        "displayPreferences": [
+          "all"
+        ],
+        "showOnOverlay": false,
+        "showOnOverview": true
       }
     }
   ],
@@ -525,7 +547,7 @@
       "autoHide": false,
       "smartAutoHide": true,
       "useOverlayLayer": false,
-      "editOnRightClick": false,
+      "editOnRightClick": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": true,
@@ -547,7 +569,7 @@
       "maxVisibleApps": 0,
       "maxVisibleRunningApps": 0,
       "showOverflowBadge": true,
-      "showTrash": false,
+      "showTrash": true,
       "trashFileManager": "default",
       "trashCustomCommand": "",
       "magnification": true,
@@ -566,7 +588,8 @@
           "widgetId": "appsDock",
           "enabled": true,
           "appsDockColorizeActive": true,
-          "appsDockActiveColorMode": "primary"
+          "appsDockActiveColorMode": "primary",
+          "runningAppsCurrentWorkspace": false
         },
         {
           "id": "dock_trash",
@@ -654,5 +677,6 @@
   "notepadEdgeGap": 0,
   "clipboardUseOverlayLayer": false,
   "clipboardClickToPaste": true,
-  "batteryScaleToChargeLimit": false
+  "batteryScaleToChargeLimit": false,
+  "terminalsAlwaysDark": false
 }

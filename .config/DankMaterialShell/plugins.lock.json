@@ -19,11 +19,6 @@
       "repo": "https://github.com/PandorasFox/dms-discord-widget",
       "commit": "2fe282e3d7a8c37c7581391f90eea8906e426ec8"
     },
-    "hydrate": {
-      "repo": "https://github.com/hthienloc/dms-plugins",
-      "path": "hydrate",
-      "commit": "3575e11e9ba494548b901c11b999a1f3f5718996"
-    },
     "quickCapture": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "quickCapture",

@@ -1,13 +1,13 @@
 ## My dotfiles
 
 Included software are:
+
 - neovim
 - niri
+- dux shell
 - fish
 - kitty
-- ulauncher
 - atuin
 - yazi
-- btop
 - eza
 - my theme
