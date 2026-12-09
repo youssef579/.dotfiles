@@ -10,6 +10,14 @@ return {
     { '<leader>cd', '<cmd>CompetiTest delete_testcase<CR>', desc = '[C]ompetiTest [D]elete Testcase' },
     { '<leader>cs', '<cmd>CompetiTest receive stop<CR>', desc = '[C]ompetiTest [S]top' },
   },
+  init = function()
+    vim.api.nvim_create_autocmd('SessionLoadPost', {
+      callback = function()
+        local cwd = vim.fn.getcwd()
+        if vim.startswith(cwd, vim.fn.expand '~/Programming/cp') then require('lazy').load { plugins = { 'competitest.nvim' } } end
+      end,
+    })
+  end,
   config = function()
     local cp = require 'competitest'
     cp.setup {
@@ -38,6 +46,7 @@ return {
       testcases_use_single_file = true,
       save_current_file = false,
       save_all_files = false,
+      start_receiving_persistently_on_setup = true,
       maximum_time = 2000,
       template_file = '~/.config/nvim/templates/template.$(FEXT)',
       runner_ui = {

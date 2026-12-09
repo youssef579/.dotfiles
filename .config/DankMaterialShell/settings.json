@@ -154,7 +154,7 @@
   "iconThemeDark": "Ant-Dark",
   "cursorSettings": {
     "theme": "Obsidian",
-    "size": 24,
+    "size": 20,
     "niri": {
       "hideWhenTyping": true,
       "hideAfterInactiveMs": 0
@@ -169,7 +169,7 @@
     }
   },
   "fontScale": 1.05,
-  "notepadFontSize": 28,
+  "notepadFontSize": 40,
   "notepadTransparencyOverride": 0.8,
   "notepadLastCustomTransparency": 0.8,
   "acSuspendTimeout": 300,
@@ -678,5 +678,6 @@
   "clipboardUseOverlayLayer": false,
   "clipboardClickToPaste": true,
   "batteryScaleToChargeLimit": false,
-  "terminalsAlwaysDark": false
+  "terminalsAlwaysDark": false,
+  "batteryScaleAlertThresholds": false
 }

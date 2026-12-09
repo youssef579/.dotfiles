@@ -207,7 +207,7 @@ vim.diagnostic.config {
   virtual_lines = false, -- Teest shows up underneath the line, with virtual lines
 
   -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-  jump = { float = true },
+  jump = { on_jump = true },
 }
 
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
@@ -839,7 +839,6 @@ require('lazy').setup({
     'echasnovski/mini.nvim',
     dependencies = { { 'nvim-mini/mini.icons', opts = {} } },
     config = function()
-      require('mini.ai').setup()
       require('mini.surround').setup()
       require('mini.trailspace').setup()
       require('mini.pairs').setup()

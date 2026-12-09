@@ -495,35 +495,17 @@ snippet !binary_trie
     }
   };
 snippet !hash
-  const int NH = 2, N = ;
-  int bases[] = {31, 37}, mods[] = {(int)1e9 + 7, 874758029}, pw[N][NH];
+  const int NH = 2, N = $0;
+  int bases[] = {31, 37}, mods[] = {1000000007, 874758029}, pw[N][NH];
 
-  struct Hash {
-    vector<array<ll, NH>> h;
+  using Hash = array<ll, NH>;
 
-    Hash(string &s) {
-      int n = s.size();
-      h.resize(n + 1);
-
-      for (int i = 1; i <= n; i++) {
-        for (int j = 0; j < NH; j++) {
-          h[i][j] =
-              ((h[i - 1][j] * bases[j]) % mods[j] + s[i - 1] - 'a' + 1) % mods[j];
-        }
-      }
-    }
-
-    array<ll, NH> get(int l, int r) {
-      l++, r++;
-      array<ll, NH> ans{};
-      for (int j = 0; j < NH && r >= l; j++)
-        ans[j] =
-            (h[r][j] - (h[l - 1][j] * pw[r - l + 1][j]) % mods[j] + mods[j]) %
-            mods[j];
-
-      return ans;
-    }
-  };
+  template <class F> Hash iter(F f) {
+    Hash ret{};
+    for (int i = 0; i < NH; i++)
+      ret[i] = (f(i) % mods[i] + mods[i]) % mods[i];
+    return ret;
+  }
 
   void precalcHash() {
     for (int i = 0; i < NH; i++)
@@ -534,6 +516,29 @@ snippet !hash
         pw[i][j] = (pw[i - 1][j] * bases[j]) % mods[j];
     }
   }
+snippet !rolling_hash
+  struct RollingHash {
+    vector<Hash> h;
+
+    RollingHash(string &s) {
+      int n = s.size();
+      h.resize(n + 1);
+
+      for (int i = 1; i <= n; i++) {
+        h[i] = iter(
+            [&](int j) { return h[i - 1][j] * bases[j] + s[i - 1] - 'a' + 1; });
+      }
+    }
+
+    Hash get(int l, int r) {
+      l++, r++;
+      if (l > r)
+        return Hash{};
+
+      return iter(
+          [&](int j) { return h[r][j] - (h[l - 1][j] * pw[r - l + 1][j]); });
+    }
+  };
 snippet !lca
   const int LG = 30;
 
