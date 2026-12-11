@@ -647,6 +647,7 @@ require('lazy').setup({
           end,
         },
         jdtls = {},
+        bashls = {},
       }
 
       -- Ensure the servers and tools above are installed
@@ -726,14 +727,19 @@ require('lazy').setup({
       formatters_by_ft = {
         lua = { 'stylua' },
         cpp = { 'clang-format' },
-        json = { 'prettier' },
-        html = { 'prettier' },
-        css = { 'prettier' },
-        javascript = { 'prettier' },
-        typescript = { 'prettier' },
-        javascriptreact = { 'prettier' },
-        typescriptreact = { 'prettier' },
         markdown = { 'markdownlint' },
+        bash = { 'shfmt' },
+        sh = { 'shfmt' },
+      },
+      formatters = {
+        shfmt = {
+          prepend_args = {
+            '-i',
+            '2', -- 2 spaces indentation
+            '-ci', -- Indent switch cases
+            '-bn', -- Binary operators at the beginning
+          },
+        },
       },
     },
   },

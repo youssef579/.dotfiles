@@ -5,7 +5,6 @@ if status is-interactive
 
     set -gx EDITOR nvim
     set -gx BAT_THEME everforest-dark
-    fish_vi_key_bindings
     set fish_greeting
 end
 set -gx DMS_DISABLE_MATUGEN 1

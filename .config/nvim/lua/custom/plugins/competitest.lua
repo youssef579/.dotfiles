@@ -35,6 +35,15 @@ return {
             '$(FNOEXT)',
           },
         },
+        sh = { exec = 'bash', args = { '$(FNAME)' } },
+        -- sh = { exec = 'chmod', args = { '+x', '$(FNAME)' } },
+      },
+      run_command = {
+        sh = { exec = 'bash', args = { '$(FNAME)' } },
+        -- sh = {
+        --   exec = 'sh',
+        --   args = { '-c', '"./$(FNAME)"' },
+        -- },
       },
       received_problems_path = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)/$(PROBLEM)/main.$(FEXT)',
       received_contests_directory = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)',

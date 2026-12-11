@@ -5,7 +5,7 @@ snippet co
 snippet ce
   cerr << ${0};
 snippet !spf
-  const int N = ;
+  const int N = $0;
   int spf[N];
 
   void SPF() {
@@ -19,7 +19,7 @@ snippet !spf
     }
   }
 snippet !sieve
-  const int N = ;
+  const int N = $0;
   bool isPrime[N];
 
   void Sieve() {
@@ -70,7 +70,7 @@ snippet !mod_arithmetics
 
   ll divi(ll a, ll b) { return mult(a, fp(b, MOD - 2)); }
 snippet !combinatorics
-  const int N = ;
+  const int N = $0;
   int fact[N], invFact[N];
 
   ll nPr(ll n, ll r) {
@@ -163,22 +163,51 @@ snippet !fenwick
         bit[i] += diff;
     }
   };
+snippet !fenwick_segments
+  struct Fenwick {
+    vector<set<array<int, 2>>> bit;
+
+    Fenwick(int n) { bit.resize(n + 5); }
+
+    int find(int l, int r) {
+      for (r++; r; r -= r & -r) {
+        auto it = bit[r].lower_bound({l, 0});
+        if (it != bit[r].end())
+          return it->back();
+      }
+
+      return -1;
+    }
+
+    void add(int l, int r, int i) {
+      for (l++; l < (int)bit.size(); l += l & -l)
+        bit[l].insert({r, i});
+    }
+
+    bool remove(int l, int r, int i) {
+      bool found = 1;
+      for (l++; l < (int)bit.size(); l += l & -l)
+        found &= !bit[l].extract({r, i}).empty();
+
+      return found;
+    }
+  };
 snippet !segment
-  struct SegN {
+  struct Node {
     $1
   };
 
-  struct Seg {
+  template <typename T> struct Seg {
     int size;
-    vector<SegN> data;
+    vector<Node> data;
 
-    SegN mergeData(SegN l, SegN r) {
-      SegN ans;
+    Node mergeData(Node l, Node r) {
+      Node ans;
 
       return ans;
     }
 
-    void build(int l, int r, int node, const vector<SegN> &arr) {
+    void build(int l, int r, int node, const vector<T> &arr) {
       if (l == r) {
         if (l < arr.size())
           data[node] = arr[l];
@@ -191,7 +220,7 @@ snippet !segment
       data[node] = mergeData(data[node * 2 + 1], data[node * 2 + 2]);
     }
 
-    void update(int l, int r, int node, int i, SegN val) {
+    void update(int l, int r, int node, int i, Node val) {
       if (i < l || i > r)
         return;
 
@@ -205,64 +234,65 @@ snippet !segment
       data[node] = mergeData(data[node * 2 + 1], data[node * 2 + 2]);
     }
 
-    SegN query(int l, int r, int node, int lq, int rq) {
+    Node query(int l, int r, int node, int lq, int rq) {
       if (l > rq || r < lq)
-        return SegN();
+        return Node();
 
       if (l >= lq && r <= rq)
         return data[node];
 
-      SegN left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
-      SegN right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
+      Node left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
+      Node right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
 
       return mergeData(left, right);
     }
 
-    Seg(const vector<SegN> &arr) {
+    Seg(const vector<T> &arr) {
       for (size = 1; size < arr.size(); size <<= 1)
         ;
-      data.assign(size * 2, SegN());
+      data.assign(size * 2, Node());
 
       build(0, size - 1, 0, arr);
     }
 
-    void update(int i, SegN val) { update(0, size - 1, 0, i, val); }
+    void update(int i, Node val) { update(0, size - 1, 0, i, val); }
 
-    SegN query(int l, int r) {
-      return r >= l ? query(0, size - 1, 0, l, r) : SegN();
+    Node query(int l, int r) {
+      return r >= l ? query(0, size - 1, 0, l, r) : Node();
     }
   };
 snippet !segment_lazy
-  struct SegN {
+  struct Node {
     $1
     ll lazy{};
     bool hasLazy = false;
   };
 
-  struct LazySeg {
+  template <typename T> struct LazySeg {
     int size;
-    vector<SegN> data;
+    vector<Node> data;
 
-    SegN mergeData(SegN &l, SegN &r) {
-      SegN ans;
+    Node mergeData(Node &l, Node &r) {
+      Node ans;
       $2
 
       return ans;
     }
 
-    void applyLazy(SegN &tar, ll l, ll r) {
+    void applyLazy(Node &tar, ll l, ll r) {
       $3
       tar.hasLazy = false;
       tar.lazy = 0;
     }
 
-    void mergeLazy(SegN &tar, SegN &par) {
+    void mergeLazy(Node &tar, Node &par) {
       $4
       tar.lazy += par.lazy;
       tar.hasLazy = true;
     }
 
-    void build(int l, int r, int node, const vector<SegN> &arr) {
+    template <typename T>
+    void build(int l, int r, int node, const vector<T> &arr) {
       if (l == r) {
         if (l < arr.size())
           data[node] = arr[l];
@@ -275,7 +305,7 @@ snippet !segment_lazy
       data[node] = mergeData(data[node * 2 + 1], data[node * 2 + 2]);
     }
 
-    void update(int l, int r, int node, int lq, int rq, SegN val) {
+    void update(int l, int r, int node, int lq, int rq, Node val) {
       propagate(l, r, node);
       if (l > rq || r < lq)
         return;
@@ -303,77 +333,73 @@ snippet !segment_lazy
       applyLazy(data[node], l, r);
     }
 
-    SegN query(int l, int r, int node, int lq, int rq) {
+    Node query(int l, int r, int node, int lq, int rq) {
       propagate(l, r, node);
       if (l > rq || r < lq)
-        return SegN();
+        return Node();
 
       if (l >= lq && r <= rq) {
         return data[node];
       }
 
-      SegN left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
-      SegN right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
+      Node left = query(l, (l + r) / 2, node * 2 + 1, lq, rq);
+      Node right = query((l + r) / 2 + 1, r, node * 2 + 2, lq, rq);
 
       return mergeData(left, right);
     }
 
-    LazySeg(const vector<SegN> &arr) {
+    LazySeg(const vector<T> &arr) {
       for (size = 1; size < arr.size(); size <<= 1) ;
-      data.assign(size * 2, SegN());
+      data.assign(size * 2, Node());
 
       build(0, size - 1, 0, arr);
     }
 
-    void update(int l, int r, SegN val) { update(0, size - 1, 0, l, r, val); }
+    void update(int l, int r, Node val) { update(0, size - 1, 0, l, r, val); }
 
-    SegN query(int l, int r) { return query(0, size - 1, 0, l, r); }
+    Node query(int l, int r) { return query(0, size - 1, 0, l, r); }
   };
 snippet !sparse_table
-  struct SpN {
-      $1
-  };
+  const int LG = 20;
 
-  struct Sparse {
-      int lg;
-      vector<vector<SpN>> T;
+  template <typename T> struct Sparse {
+    vector<vector<T>> data;
+    T def;
 
-      SpN merge(SpN& a, SpN& b) {
-          SpN ret;
-          ret.x = max(a.x, b.x);
-          return ret;
+    T merge(T a, T b) {
+      return max(a, b);
+    }
+
+    Sparse(const vector<T> &vec, T val) {
+      int n = vec.size();
+      def = val;
+      data.assign(n, vector<T>(LG + 1, def));
+
+      for (int i = 0; i < n; i++)
+        data[i][0] = vec[i];
+
+      for (int pw = 1; (1 << pw) <= n; pw++) {
+        for (int i = 0; i + (1 << pw) <= n; i++)
+          data[i][pw] = merge(data[i][pw - 1], data[i + (1 << (pw - 1))][pw - 1]);
+      }
+    }
+
+    T query(int l, int r) {
+      int msb = __lg(r - l + 1);
+      return merge(data[l][msb], data[r - (1 << msb) + 1][msb]);
+    }
+
+    T query(int l, int r) {
+      T ret = def;
+      for (int i = LG; i >= 0; i--) {
+        if (((r - l + 1) >> i) & 1) {
+          ret = merge(ret, data[l][i]);
+          l += (1 << i);
+        }
       }
 
-      Sparse(vector<SpN>& vec) {
-          int n = vec.size();
-          lg = __lg(n);
-          T.assign(n, vector<SpN>(lg + 1));
-
-          for (int i = 0; i < n; i++) T[i][0] = vec[i];
-
-          for (int pw = 1; (1 << pw) <= n; pw++) {
-              for (int i = 0; i + (1 << pw) <= n; i++)
-                  T[i][pw] = merge(T[i][pw - 1], T[i + (1 << (pw - 1))][pw - 1]);
-          }
-      }
-
-      SpN query(int l, int r) {
-          int size = r - l + 1;
-
-          int pw = __lg(size);
-          return merge(T[l][pw], T[r - (1 << pw) + 1][pw]);
-      }
-
-      SpN query2(int l, int r) {
-          int size = r - l + 1;
-
-          SpN ret;
-          for (int i = lg; i >= 0; i--) {
-              if ((size >> i) & 1) ret = merge(ret, T[l][i]), l += (1 << i);
-          }
-
-          return ret;
-      }
+      return ret;
+    }
   };
 snippet !trie
   struct Trie {
