@@ -14,7 +14,7 @@ return {
     vim.api.nvim_create_autocmd('SessionLoadPost', {
       callback = function()
         local cwd = vim.fn.getcwd()
-        if vim.startswith(cwd, vim.fn.expand '~/Programming/cp') then require('lazy').load { plugins = { 'competitest.nvim' } } end
+        if vim.startswith(cwd, vim.fn.expand '~/cp') then require('lazy').load { plugins = { 'competitest.nvim' } } end
       end,
     })
   end,
@@ -45,8 +45,8 @@ return {
         --   args = { '-c', '"./$(FNAME)"' },
         -- },
       },
-      received_problems_path = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)/$(PROBLEM)/main.$(FEXT)',
-      received_contests_directory = '$(HOME)/Programming/cp/$(JUDGE)/$(CONTEST)',
+      received_problems_path = '$(HOME)/cp/$(JUDGE)/$(CONTEST)/$(PROBLEM)/main.$(FEXT)',
+      received_contests_directory = '$(HOME)/cp/$(JUDGE)/$(CONTEST)',
       received_contests_problems_path = '$(PROBLEM)/main.$(FEXT)',
       received_contests_prompt_extension = false,
       received_contests_prompt_directory = false,

@@ -110,7 +110,8 @@
       "w": 4,
       "h": 1,
       "col": 0,
-      "row": 4
+      "row": 4,
+      "small": false
     },
     {
       "id": "diskUsage",
@@ -125,17 +126,9 @@
     {
       "id": "edit",
       "enabled": true,
-      "w": 4,
+      "w": 8,
       "h": 1,
-      "small": false,
-      "col": 4,
-      "row": 5
-    },
-    {
-      "id": "plugin_quickCapture",
-      "enabled": true,
-      "w": 4,
-      "h": 1,
+      "small": true,
       "col": 0,
       "row": 5
     }
@@ -277,6 +270,10 @@
         },
         {
           "id": "discordVoice",
+          "enabled": true
+        },
+        {
+          "id": "hydrate",
           "enabled": true
         }
       ],
@@ -647,7 +644,7 @@
     },
     {
       "id": "wallpaper",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "weather",
@@ -660,6 +657,10 @@
     {
       "id": "notifications",
       "enabled": true
+    },
+    {
+      "id": "settings",
+      "enabled": false
     }
   ],
   "dashTabPosition": "auto",

@@ -108,9 +108,12 @@
     "enabled": true
   },
   "quickCapture": {
-    "enabled": true
+    "enabled": true,
+    "recordMic": false
   },
   "hydrate": {
-    "enabled": true
+    "enabled": true,
+    "interval": 60,
+    "displayMode": "percentage"
   }
 }

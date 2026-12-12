@@ -5,11 +5,6 @@
       "repo": "https://github.com/rochacbruno/DankCalculator",
       "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
     },
-    "dankBatteryAlerts": {
-      "repo": "https://github.com/AvengeMedia/dms-plugins",
-      "path": "DankBatteryAlerts",
-      "commit": "f1a7714d97cca1da09d08ab488499a8d8a23794c"
-    },
     "dankLauncherKeys": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankLauncherKeys",
@@ -22,7 +17,7 @@
     "quickCapture": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "quickCapture",
-      "commit": "3575e11e9ba494548b901c11b999a1f3f5718996"
+      "commit": "5ede7cb6f8ebda0493f70244c60c63a8714e1210"
     }
   }
 }
